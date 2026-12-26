@@ -81,13 +81,17 @@ git diff --stat upstream/main..HEAD
 - 若 fork 的 **Settings → Actions → General → Workflow permissions** 被设为 "Read repository contents and packages permissions"，`GITHUB_TOKEN` 没有写权限：要改成 **Read and write permissions**（或直接用下面的 PAT 兜底）。
 - 对 workflow 文件的推送在某些仓库权限下会被拒（`refusing to allow ... without workflows permission`）：见 §5 兜底。
 
-## 4. 首次启用（你需要在 GitHub 网页上做一次）
+## 4. 启用状态与首次配置
 
-1. 确认本次文档提交已推到 fork 的 `main`（里面包含 `.github/workflows/sync-upstream.yml`）。
-2. **Actions** 标签页 → 启用 workflows（若提示）。
-3. **Settings → Actions → General → Workflow permissions → Read and write permissions** → Save。
-   - 如果不想给全局写权限，可以只改这个 workflow 的权限（已声明 `permissions: contents: write`），但某些账户/组织策略会要求全局 "Read and write"。
-4. **Actions → Sync upstream → Run workflow → main** 手动跑一次。看看日志；如果上游没变，会显示 Already up to date；若成功会显示 merge/push 结果。
+**本仓库现状（2026-12-26 已验证）**：fork 的 Actions 已启用；`Sync upstream`、`Test`、`Release` 三个 workflow 状态均为 active。
+推文档后 `Test` workflow 自动跑过并成功（26s）；手动 dispatch 了 `Sync upstream`（run `51913607171`）也成功——当时 fork 与上游一致，日志显示 "Fork main already contains upstream main. Nothing to do."、push 为 `Everything up-to-date`。下一次 cron 起自动检查。
+
+换新 fork 或重置 settings 后要做的：
+
+1. 确认文档提交已推到 fork 的 `main`（含 `.github/workflows/sync-upstream.yml`）。
+2. **Actions** 标签页 → 启用 workflows（若提示；fork 默认可能关闭）。
+3. 关于写权限：本仓库的默认 `GITHUB_TOKEN` 权限是 **read**，workflow 文件里已显式声明 `permissions: contents: write`（workflow 级授权）。**第一次真正有上游改动要推送时**看一下是否 403；若被拒，再到 **Settings → Actions → General → Workflow permissions → Read and write permissions** → Save。不想全局放开就只保留 workflow 级声明。
+4. **Actions → Sync upstream → Run workflow → main** 手动跑一次（本仓库已跑过）。日志会看到 merge / push 结果。
 5. 以后无需登录；要改时间改 cron 即可。
 6. （可选）给 fork 设置 branch protection 时**不要**开启 "Require a pull request before merging" 针对 `main`，否则自动同步会被挡住；如果确实要保护，需要把 GitHub Actions 加进允许绕过名单或改用 PR 模式。
 7. **PAT 兜底**：若 `GITHUB_TOKEN` 推送失败（权限策略或 workflow 文件权限）：

@@ -105,4 +105,5 @@
 - `docs/app/01`〜`05`、[README](README.md)
 - 基线核对：`git rev-parse HEAD` = `b383710…`；`gh repo view kidbird/dsh-pocket --json parent` → `shaobeichen/dsh-pocket`
 - 测试：`npm test` 301 pass（去掉 PATH 中 Homebrew 的 cloudflared 后）；默认 PATH 下 1 fail（环境问题）
+- 已推送 fork：`f6ea143`（docs + workflow）；push 后 `Test` workflow 成功；手动 dispatch `Sync upstream` 成功（2026-12-26，当时无上游变更）
 - 上游相关讨论：issues/PR #227（iOS 登录 connector 404 兜底）等已写入 01。
