@@ -20,6 +20,8 @@
 
 > 把 **DeepSeek Harness 装进你的口袋**：一个包、一个设置页，手机扫二维码就实时看到电脑上的同一个界面——人在外面也能用。
 
+> 📱 **移动 App 规划文档（iOS / iPad / 鸿蒙）**：[`docs/app/README.md`](docs/app/README.md) — 现状原理、完整功能清单、平台前提、架构草案与上游同步方案（社区 fork 新增，App 尚未实现）。
+
 <p align="center">
   ⭐ 顺手留颗 Star，作者能高兴一整天 &nbsp;·&nbsp; <a href="https://github.com/shaobeichen/dsh-pocket">行，给你一颗 Star</a>
 </p>
