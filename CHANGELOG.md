@@ -1,3 +1,58 @@
+## [2.16.3](https://github.com/shaobeichen/dsh-pocket/compare/v2.16.2...v2.16.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* **client:** 去掉赞助区空态文案并改用上分隔线 ([2d0655f](https://github.com/shaobeichen/dsh-pocket/commit/2d0655fdb35f99b0e1a228da4d4ddd3acacf03a7))
+
+## [2.16.2](https://github.com/shaobeichen/dsh-pocket/compare/v2.16.1...v2.16.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **client:** 赞助展示区改为手机访问头部下的紧凑信息带 ([de91cc1](https://github.com/shaobeichen/dsh-pocket/commit/de91cc10570f2bd473e7c0487c18c963787f4745))
+
+## [2.16.1](https://github.com/shaobeichen/dsh-pocket/compare/v2.16.0...v2.16.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **client:** 赞助展示区改放在手机访问卡片下方而非右侧 ([930371e](https://github.com/shaobeichen/dsh-pocket/commit/930371e31bbaa276cd31c9495d4fac6b67a29366))
+
+# [2.16.0](https://github.com/shaobeichen/dsh-pocket/compare/v2.15.1...v2.16.0) (2026-12-30)
+
+
+### Features
+
+* **client:** 侧边栏手机访问面板新增纯展示赞助区（仅留邮箱） ([7d37f74](https://github.com/shaobeichen/dsh-pocket/commit/7d37f74acec449513076202c6264f30492bb91d2))
+
+## [2.15.1](https://github.com/shaobeichen/dsh-pocket/compare/v2.15.0...v2.15.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **client:** 侧边栏手机访问面板内容水平居中 ([a2b2904](https://github.com/shaobeichen/dsh-pocket/commit/a2b29047ff10181766c86cf5f474940e5e6d33de))
+
+# [2.15.0](https://github.com/shaobeichen/dsh-pocket/compare/v2.14.0...v2.15.0) (2026-12-30)
+
+
+### Features
+
+* **client:** 侧边栏新增「手机访问」独立入口，与设置页入口并存 ([a279287](https://github.com/shaobeichen/dsh-pocket/commit/a279287767c21cfcea981cec97b95be7e2ef1e45))
+
+# [2.14.0](https://github.com/shaobeichen/dsh-pocket/compare/v2.13.4...v2.14.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* [#271](https://github.com/shaobeichen/dsh-pocket/issues/271) 快速隧道 429 长冷却自动恢复 + [#273](https://github.com/shaobeichen/dsh-pocket/issues/273) iOS Safari 底部安全区补偿 ([d42299b](https://github.com/shaobeichen/dsh-pocket/commit/d42299b4db9585eb2e663ce668a65b2e548a58cc))
+* **proxy:** 补齐 DSH 0.3 连接层在旧版 WebView 缺失的 polyfill ([#274](https://github.com/shaobeichen/dsh-pocket/issues/274)) ([3fd9fce](https://github.com/shaobeichen/dsh-pocket/commit/3fd9fce14b4b0d4bde39601fc3162b4182386569))
+
+
+### Features
+
+* 地址模式新增「不使用隧道」，支持自建反向代理且不拉 cloudflared ([#268](https://github.com/shaobeichen/dsh-pocket/issues/268), [#270](https://github.com/shaobeichen/dsh-pocket/issues/270)) ([bd8e9ac](https://github.com/shaobeichen/dsh-pocket/commit/bd8e9acfaf9d6e68150afb09c661964da8742304)), closes [#261](https://github.com/shaobeichen/dsh-pocket/issues/261)
+
 ## [2.13.4](https://github.com/shaobeichen/dsh-pocket/compare/v2.13.3...v2.13.4) (2026-12-16)
 
 
